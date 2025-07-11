@@ -28,7 +28,7 @@ export default function NewsCarousel({ news }: Props) {
             {news.map((item, i) => (
                 <div
                     key={i}
-                    className="flex-shrink-0 w-80 bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-4 flex flex-col"
+                    className="snap-start flex-shrink-0 w-80 bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-4 flex flex-col"
                 >
 
                     {isValidImage(item.mediaUrl) ? (
@@ -37,6 +37,7 @@ export default function NewsCarousel({ news }: Props) {
                                 src={item.mediaUrl!}
                                 alt={item.mediaDescription || "News image"}
                                 fill
+                                loading="lazy"
                                 style={{ objectFit: "cover" }}
                                 sizes="(max-width: 768px) 100vw, 320px"
                             />
