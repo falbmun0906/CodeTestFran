@@ -1,1 +1,9 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+@import 'keen-slider/keen-slider.min.css';
+
+body {
+    font-family: 'Nunito', Helvetica, Arial, sans-serif;
+    color: #333333;
+    background-color: #fff;
+}
