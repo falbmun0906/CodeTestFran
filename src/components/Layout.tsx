@@ -46,17 +46,23 @@ export default function Layout({ children }: LayoutProps) {
                         />
                     </a>
 
-                    <h1 className={`${inter.className} text-xl tracking-tight text-gray-800 relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded`}>
-                        Fran’s React Test
-                    </h1>
+                    <div className="relative overflow-hidden inline-block">
+                        <h1
+                            className={`${inter.className} text-xl tracking-tight text-gray-800 relative pl-4
+                            before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded
+                            animate-slide-door`}
+                        >
+                            Fran’s React Test
+                        </h1>
+                    </div>
                 </div>
 
                 <nav className="flex items-center space-x-6 text-sm font-medium">
-                    <a href="#" className="hover:text-blue-600 transition-colors duration-300">
+                    <a href="#" className="hover:text-[#2C63ae] transition-colors duration-300">
                         Home
                     </a>
                     <a href="https://github.com/Olcina/CodeTestFran"
-                       className="hover:text-blue-600 transition-colors duration-300"
+                       className="hover:text-[#2C63ae] transition-colors duration-300"
                        target="_blank"
                        rel="noopener noreferrer"
                     >
@@ -66,7 +72,7 @@ export default function Layout({ children }: LayoutProps) {
                         href="https://github.com/falbmun0906"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center hover:text-blue-600 transition-colors duration-300"
+                        className="flex items-center hover:text-[#2C63ae] transition-colors duration-300"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
