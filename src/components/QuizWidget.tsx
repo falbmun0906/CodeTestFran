@@ -37,7 +37,7 @@ export default function QuizWidget() {
     };
 
     return (
-        <div className="flex flex-col justify-between bg-white rounded-t-[2px] rounded-b-none shadow p-4 overflow-auto">
+        <div className="flex flex-col justify-between bg-white rounded-t-[2px] h-92 rounded-b-none shadow p-4 overflow-auto">
             <h2 className="text-xl tracking-tight text-gray-800 relative pl-4 mb-6
         before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1
         before:bg-blue-300 before:rounded">

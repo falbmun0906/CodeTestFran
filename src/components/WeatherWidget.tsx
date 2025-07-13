@@ -48,13 +48,14 @@ export default function WeatherWidget() {
     };
 
     return (
-        <div className="bg-white rounded-t-[2px] rounded-b-none shadow p-4 flex flex-col overflow-auto">
+        <div className="bg-white rounded-t-[2px] rounded-b-none shadow p-4 h-[23rem] flex flex-col">
             <h2 className="text-xl tracking-tight text-gray-800 relative pl-4 mb-6
         before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1
         before:bg-blue-300 before:rounded">
                 Open Weather Widget
             </h2>
-            <div className="relative w-full max-w-sm mx-auto mb-4">
+
+            <div className="relative w-full max-w-sm mx-auto mb-2">
                 <input
                     type="text"
                     placeholder="Busca ciudad"
@@ -71,43 +72,38 @@ export default function WeatherWidget() {
                 </button>
             </div>
 
-            {loading && <p>Cargando...</p>}
-            {error && <p className="text-red-600">{error}</p>}
+            {loading && <p className="text-sm text-gray-600 text-center mt-2">Cargando...</p>}
+            {error && <p className="text-sm text-red-600 text-center mt-2">{error}</p>}
 
+            {/* Scroll solo en esta zona */}
             {weather && (
-                <div className="bg-white p-4 rounded  max-w-sm mx-auto">
-                    <h3 className="text-center text-lg font-medium text-gray-800 mb-2">
-                        {weather.name}
-                    </h3>
-                    <div className="text-center mb-4">
-                        <div className="text-4xl font-bold">{Math.round(weather.main.temp)}°C</div>
-                        <div className="text-gray-600 capitalize">{weather.weather[0].description}</div>
-                        <div className="flex justify-center">
-                            <Image
-                                src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
-                                alt="weather icon"
-                                width={64}
-                                height={64}
-                            />
-                        </div>
+                <div className="flex h-full">
+                    {/* Columna izquierda */}
+                    <div className="flex-1 flex flex-col items-center justify-center space-y-1">
+                        <h3 className="text-lg font-medium text-gray-800">{weather.name}</h3>
+                        <div className="text-5xl font-bold">{Math.round(weather.main.temp)}°C</div>
+                        <div className="text-gray-600 capitalize text-base">{weather.weather[0].description}</div>
+                        <Image
+                            src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
+                            alt="weather icon"
+                            width={64}
+                            height={64}
+                        />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-gray-800 text-base mt-4">
-                        <div className="space-y-2">
-                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                                <span className="font-medium">Máx:</span> {Math.round(weather.main.temp_max)}°C
-                            </div>
-                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                                <span className="font-medium">Mín:</span> {Math.round(weather.main.temp_min)}°C
-                            </div>
+                    {/* Columna derecha */}
+                    <div className="w-48 flex flex-col justify-center text-gray-800 text-sm space-y-3">
+                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                            <span className="font-medium">Máx:</span> {Math.round(weather.main.temp_max)}°C
                         </div>
-                        <div className="space-y-2">
-                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                                <span className="font-medium">Sensación:</span> {Math.round(weather.main.feels_like)}°C
-                            </div>
-                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                                <span className="font-medium">Humedad:</span> {weather.main.humidity}%
-                            </div>
+                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                            <span className="font-medium">Mín:</span> {Math.round(weather.main.temp_min)}°C
+                        </div>
+                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                            <span className="font-medium">Sensación:</span> {Math.round(weather.main.feels_like)}°C
+                        </div>
+                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                            <span className="font-medium">Humedad:</span> {weather.main.humidity}%
                         </div>
                     </div>
                 </div>
