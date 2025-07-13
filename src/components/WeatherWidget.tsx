@@ -82,7 +82,7 @@ export default function WeatherWidget() {
                     <div className="text-center mb-4">
                         <div className="text-4xl font-bold">{Math.round(weather.main.temp)}°C</div>
                         <div className="text-gray-600 capitalize">{weather.weather[0].description}</div>
-                        <div className="flex justify-center mt-2">
+                        <div className="flex justify-center">
                             <Image
                                 src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
                                 alt="weather icon"
@@ -92,14 +92,22 @@ export default function WeatherWidget() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 text-gray-700 text-sm">
-                        <div className="space-y-1">
-                            <div>Máx: <span className="font-semibold">{Math.round(weather.main.temp_max)}°C</span></div>
-                            <div>Mín: <span className="font-semibold">{Math.round(weather.main.temp_min)}°C</span></div>
+                    <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-gray-800 text-base mt-4">
+                        <div className="space-y-2">
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Máx:</span> {Math.round(weather.main.temp_max)}°C
+                            </div>
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Mín:</span> {Math.round(weather.main.temp_min)}°C
+                            </div>
                         </div>
-                        <div className="space-y-1">
-                            <div>Sensación: <span className="font-semibold">{Math.round(weather.main.feels_like)}°C</span></div>
-                            <div>Humedad: <span className="font-semibold">{weather.main.humidity}%</span></div>
+                        <div className="space-y-2">
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Sensación:</span> {Math.round(weather.main.feels_like)}°C
+                            </div>
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Humedad:</span> {weather.main.humidity}%
+                            </div>
                         </div>
                     </div>
                 </div>
