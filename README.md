@@ -6,6 +6,8 @@
 
 [Project implementation](#project-implementation)
 
+[Instructions to Run the Project](#instructions-to-run-the-project)  
+
 [Design & Responsiveness](#design--responsiveness)  
 
 [Components Description](#components-description)
@@ -99,6 +101,47 @@ Regarding adaptability, I implemented a responsive system prioritizing usability
 As a quality-of-life improvement, several widgets — such as the iframe showing the OpenAI website — include a partial fullscreen mode that facilitates interaction and reading without distractions.  
 
 Overall, the project integrates multiple data sources — RSS feeds, public APIs, embedded external content — with custom interactive components, delivering a robust, adaptable solution aimed at providing the best possible user experience while fulfilling the technical test objectives.
+
+---
+
+## Instructions to Run the Project
+
+To run this project locally, follow these steps:
+
+1. **Clone the repository:**
+
+```bash
+git clone https://github.com/Olcina/CodeTestFran.git  
+cd CodeTestFran
+```
+
+2. **Install dependencies:**
+
+```bash
+npm install  
+o  
+yarn install
+```
+
+3. **Set up environment variables:**
+
+Create a `.env.local` file in the root directory and add your OpenWeatherMap API key:
+
+```env
+NEXT_PUBLIC_OPENWEATHER_API_KEY=your_api_key_here
+```
+
+4. **Run the development server:**
+
+```bash 
+npm run dev  
+or  
+yarn dev
+```
+
+5. **Open the app in your browser:**
+
+Navigate to [http://localhost:3000](http://localhost:3000)
 
 ---
 
