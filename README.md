@@ -108,7 +108,7 @@ The dashboard features a clean, minimalistic, and consistent visual style design
 
 ---
 
-### Key Design Principles
+## Key Design Principles
 
 - **Original and recognizable aesthetic:** A simple but distinctive visual identity using soft colors and signature blue sidebars (`before:bg-blue-300`) on section headers.
 - **Accessible color palette:** All text and interface elements maintain good contrast, ensuring readability and compliance with accessibility guidelines.
@@ -117,20 +117,20 @@ The dashboard features a clean, minimalistic, and consistent visual style design
 
 ---
 
-### Responsiveness & Mobile UX
+## Responsiveness & Mobile UX
 
 ![Responsive Layout iPhone](./assets/iphone.gif)
 
 
 - **Fully responsive layout:** The grid layout adapts dynamically to screen width. Users can configure the number of columns, but options are limited to what the screen can support.
 - **Auto-adjustment of layout:** If a previously selected grid size is no longer viable (e.g., due to screen resizing), the layout automatically adjusts to a valid option.
-- **Tested on mobile devices:** The layout and interactivity have been verified on small screens to ensure touch-friendly buttons, scrollable widgets, and no overflow issues.
-- **Mobile-first design decisions:** Certain elements, like the right-hand side of the Weather Widget, are hidden on small screens to avoid clutter and maintain usability.
 
 ![Dynamic Grid Columns](./assets/columns.gif)
 
+- **Tested on mobile devices:** The layout and interactivity have been verified on small screens to ensure touch-friendly buttons, scrollable widgets, and no overflow issues.
+- **Mobile-first design decisions:** Certain elements, like the right-hand side of the Weather Widget, are hidden on small screens to avoid clutter and maintain usability.
 
-### Quality of Life Features
+## Quality of Life Features
 
 ![Fullscreen Mode](./assets/fullscreen.gif)
 
