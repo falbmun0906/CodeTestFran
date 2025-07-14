@@ -115,18 +115,18 @@ The dashboard features a clean, minimalistic, and consistent visual style design
 
 ### Responsiveness & Mobile UX
 
-![Responsive Layout iPhone](./iphone.gif)
+![Responsive Layout iPhone](./assets/iphone.gif)
 
 - **Fully responsive layout:** The grid layout adapts dynamically to screen width. Users can configure the number of columns, but options are limited to what the screen can support.
 - **Auto-adjustment of layout:** If a previously selected grid size is no longer viable (e.g., due to screen resizing), the layout automatically adjusts to a valid option.
 - **Tested on mobile devices:** The layout and interactivity have been verified on small screens to ensure touch-friendly buttons, scrollable widgets, and no overflow issues.
 - **Mobile-first design decisions:** Certain elements, like the right-hand side of the Weather Widget, are hidden on small screens to avoid clutter and maintain usability.
 
-![Dynamic Grid Columns](./columns.gif)
+![Dynamic Grid Columns](./assets/columns.gif)
 
 ### Quality of Life Features
 
-![Fullscreen Mode](./fullscreen.gif)
+![Fullscreen Mode](./assets/fullscreen.gif)
 
 - **Hamburger menu for grid control (in smaller viewports):** Ensures interface options remain accessible without overwhelming the layout.
 - **Fullscreen mode on selected widgets:** Improves readability and interaction by allowing components like the iframe or API viewer to expand in-place with a blurred overlay.
@@ -140,7 +140,7 @@ Overall, the project offers a genuine and elegant design that adapts fluidly to 
 
 ## NewsCarousel
 
-![News Carousel](./carousel.gif)
+![News Carousel](./assets/carousel.gif)
 
 This component presents the latest technology news headlines in a horizontally scrollable carousel. It fetches data from the NPR Tech RSS feed and displays each news item with image, title, date, and a short summary, ensuring a dynamic and engaging overview of current tech topics.
 
@@ -185,7 +185,7 @@ Displays an iframe with the OpenAI website and a button to toggle partial fullsc
 
 ## ApiWidget
 
-![API Data Fetching](./api.gif)
+![API Data Fetching](./assets/api.gif)
 
 The ApiWidget fetches data from a public API to display recent posts. It manages loading and error states, allows data refresh, and supports a partial fullscreen mode for better readability and interaction.
 
@@ -202,7 +202,7 @@ Consumes a public API to show the first 5 posts with title and body:
 
 ## QuizWidget
 
-![Interactive Quiz](./quizz.gif)
+![Interactive Quiz](./assets/quizz.gif)
 
 This interactive widget collects user feedback on various UI aspects through a rating questionnaire. It ensures all items are rated before submission, then collects optional comments, concluding with a thank-you message to the user.
 
