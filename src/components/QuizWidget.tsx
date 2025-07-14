@@ -103,10 +103,10 @@ export default function QuizWidget() {
             </div>
 
             {!submitted && (
-                <div className="mt-4 flex justify-center">
+                <div className="mb-2 flex justify-center">
                     <button
                         onClick={handleSubmit}
-                        className="bg-blue-400 text-white rounded px-4 py-1.5 mb-4 text-sm hover:bg-blue-300 disabled:bg-gray-400 transition-colors"
+                        className="mt-8 bg-blue-400 text-white rounded px-4 py-1.5 text-sm hover:bg-blue-300 disabled:bg-gray-400 transition-colors"
                     >
                         Enviar puntuaciones
                     </button>

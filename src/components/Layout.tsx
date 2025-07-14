@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 
@@ -12,16 +12,18 @@ const inter = Inter({
 });
 
 export default function Layout({ children }: LayoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
     return (
         <div className="min-h-screen flex flex-col bg-gray-100 text-gray-900">
-            <header className="bg-gradient-to-r from-blue-100 to-gray-200 text-gray-800 shadow-md p-5 flex items-center justify-between font-nunito">
-                <div className="flex items-center space-x-4">
+            <header className="bg-gradient-to-r from-blue-100 to-gray-200 text-gray-800 shadow-md p-5 flex items-center justify-between font-nunito relative z-50">
+                <div className="flex items-center space-x-2 sm:space-x-4">
                     {/* React Logo */}
                     <a
                         href="https://react.dev"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative w-10 h-10 hover:scale-110 transition-transform"
+                        className="relative w-8 h-8 sm:w-10 sm:h-10 hover:scale-110 transition-transform"
                     >
                         <Image
                             src="/react-icon.png"
@@ -36,7 +38,7 @@ export default function Layout({ children }: LayoutProps) {
                         href="https://nextjs.org"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative w-28 h-10 hover:scale-105 transition-transform"
+                        className="relative w-20 h-8 sm:w-28 sm:h-10 hover:scale-105 transition-transform"
                     >
                         <Image
                             src="/next-js-logo.png"
@@ -48,7 +50,7 @@ export default function Layout({ children }: LayoutProps) {
 
                     <div className="relative overflow-hidden inline-block">
                         <h1
-                            className={`${inter.className} text-xl tracking-tight text-gray-800 relative pl-4
+                            className={`${inter.className} text-base sm:text-xl tracking-tight text-gray-800 relative pl-4
                             before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded
                             animate-slide-door`}
                         >
@@ -57,14 +59,55 @@ export default function Layout({ children }: LayoutProps) {
                     </div>
                 </div>
 
-                <nav className="flex items-center space-x-6 text-sm font-medium">
-                    <a href="#" className="hover:text-[#2C63ae] transition-colors duration-300">
+                {/* Botón hamburguesa: visible solo en móvil */}
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="sm:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1 focus:outline-none z-60"
+                    aria-label="Toggle menu"
+                    aria-expanded={isOpen}
+                    type="button"
+                >
+              <span
+                  className={`block h-1 w-full bg-gray-800 rounded transition-transform duration-300 origin-center ${
+                      isOpen ? "rotate-45 translate-y-2" : ""
+                  }`}
+              />
+                    <span
+                        className={`block h-1 w-full bg-gray-800 rounded transition-opacity duration-300 ${
+                            isOpen ? "opacity-0" : "opacity-100"
+                        }`}
+                    />
+                    <span
+                        className={`block h-1 w-full bg-gray-800 rounded transition-transform duration-300 origin-center ${
+                            isOpen ? "-rotate-45 -translate-y-2" : ""
+                        }`}
+                    />
+                </button>
+
+                {/* Navegación desktop + menú móvil desplegable */}
+                <nav
+                    className={`
+                      flex sm:flex-row items-center justify-center text-sm font-medium space-x-6
+                      absolute sm:static top-full left-0 w-full sm:w-auto bg-white sm:bg-transparent p-4 sm:p-0 shadow-md sm:shadow-none
+                      transition-transform duration-300 ease-in-out origin-top
+                      ${isOpen ? "scale-y-100 opacity-100 pointer-events-auto" : "scale-y-0 opacity-0 pointer-events-none"}
+                      sm:scale-y-100 sm:opacity-100 sm:pointer-events-auto
+                    `}
+                    style={{ flexWrap: "nowrap" }} // fuerza fila sin saltos
+                >
+                    <a
+                        href="#"
+                        className="hover:text-[#2C63ae] transition-colors duration-300 whitespace-nowrap"
+                        onClick={() => setIsOpen(false)}
+                    >
                         Home
                     </a>
-                    <a href="https://github.com/Olcina/CodeTestFran"
-                       className="hover:text-[#2C63ae] transition-colors duration-300"
-                       target="_blank"
-                       rel="noopener noreferrer"
+                    <a
+                        href="https://github.com/Olcina/CodeTestFran"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#2C63ae] transition-colors duration-300 whitespace-nowrap"
+                        onClick={() => setIsOpen(false)}
                     >
                         Proyecto
                     </a>
@@ -72,7 +115,8 @@ export default function Layout({ children }: LayoutProps) {
                         href="https://github.com/falbmun0906"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center hover:text-[#2C63ae] transition-colors duration-300"
+                        className="flex items-center hover:text-[#2C63ae] transition-colors duration-300 whitespace-nowrap"
+                        onClick={() => setIsOpen(false)}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -87,7 +131,9 @@ export default function Layout({ children }: LayoutProps) {
                 </nav>
             </header>
 
-            <main className="flex-1 min-h-screen bg-gray-100 p-8">{children}</main>
+            <main className="flex-1 min-h-screen bg-gray-100 px-0 sm:px-6 md:px-12 lg:px-20 p-8">
+                {children}
+            </main>
 
             <footer className="bg-gray-100 border-t border-gray-200 text-gray-600 text-sm py-6 px-8 mt-12">
                 <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">

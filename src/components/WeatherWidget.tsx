@@ -77,12 +77,14 @@ export default function WeatherWidget() {
 
             {/* Scroll solo en esta zona */}
             {weather && (
-                <div className="flex h-full">
-                    {/* Columna izquierda */}
+                <div className="flex h-full gap-8 flex-col sm:flex-row">
+                    {/* Columna izquierda, siempre visible y centrada */}
                     <div className="flex-1 flex flex-col items-center justify-center space-y-1">
                         <h3 className="text-lg font-medium text-gray-800">{weather.name}</h3>
                         <div className="text-5xl font-bold">{Math.round(weather.main.temp)}°C</div>
-                        <div className="text-gray-600 capitalize text-base">{weather.weather[0].description}</div>
+                        <div className="text-gray-600 capitalize text-base">
+                            {weather.weather[0].description}
+                        </div>
                         <Image
                             src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
                             alt="weather icon"
@@ -91,19 +93,21 @@ export default function WeatherWidget() {
                         />
                     </div>
 
-                    {/* Columna derecha */}
-                    <div className="w-48 flex flex-col justify-center text-gray-800 text-sm space-y-3">
-                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                            <span className="font-medium">Máx:</span> {Math.round(weather.main.temp_max)}°C
-                        </div>
-                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                            <span className="font-medium">Mín:</span> {Math.round(weather.main.temp_min)}°C
-                        </div>
-                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                            <span className="font-medium">Sensación:</span> {Math.round(weather.main.feels_like)}°C
-                        </div>
-                        <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
-                            <span className="font-medium">Humedad:</span> {weather.main.humidity}%
+                    {/* Columna derecha: solo visible en sm+ */}
+                    <div className="hidden sm:flex flex-1 justify-center">
+                        <div className="flex flex-col justify-center text-gray-800 text-sm space-y-3 max-w-xs">
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Máx:</span> {Math.round(weather.main.temp_max)}°C
+                            </div>
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Mín:</span> {Math.round(weather.main.temp_min)}°C
+                            </div>
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Sensación:</span> {Math.round(weather.main.feels_like)}°C
+                            </div>
+                            <div className="relative pl-4 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300 before:rounded">
+                                <span className="font-medium">Humedad:</span> {weather.main.humidity}%
+                            </div>
                         </div>
                     </div>
                 </div>
