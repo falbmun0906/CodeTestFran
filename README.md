@@ -106,6 +106,8 @@ Overall, the project integrates multiple data sources — RSS feeds, public APIs
 
 The dashboard features a clean, minimalistic, and consistent visual style designed with Tailwind CSS. Special care has been taken to ensure a smooth user experience across all devices and screen sizes.
 
+---
+
 ### Key Design Principles
 
 - **Original and recognizable aesthetic:** A simple but distinctive visual identity using soft colors and signature blue sidebars (`before:bg-blue-300`) on section headers.
@@ -113,9 +115,12 @@ The dashboard features a clean, minimalistic, and consistent visual style design
 - **Consistent spacing and hierarchy:** Each widget uses uniform padding, rounded corners, and subtle shadows to preserve visual balance and clarity.
 - **Smooth animations:** Transitions (e.g. fullscreen mode toggles) use subtle Tailwind CSS animation classes to create a fluid, pleasant feel without being distracting.
 
+---
+
 ### Responsiveness & Mobile UX
 
 ![Responsive Layout iPhone](./assets/iphone.gif)
+
 
 - **Fully responsive layout:** The grid layout adapts dynamically to screen width. Users can configure the number of columns, but options are limited to what the screen can support.
 - **Auto-adjustment of layout:** If a previously selected grid size is no longer viable (e.g., due to screen resizing), the layout automatically adjusts to a valid option.
@@ -124,9 +129,11 @@ The dashboard features a clean, minimalistic, and consistent visual style design
 
 ![Dynamic Grid Columns](./assets/columns.gif)
 
+
 ### Quality of Life Features
 
 ![Fullscreen Mode](./assets/fullscreen.gif)
+
 
 - **Hamburger menu for grid control (in smaller viewports):** Ensures interface options remain accessible without overwhelming the layout.
 - **Fullscreen mode on selected widgets:** Improves readability and interaction by allowing components like the iframe or API viewer to expand in-place with a blurred overlay.
@@ -141,6 +148,7 @@ Overall, the project offers a genuine and elegant design that adapts fluidly to 
 ## NewsCarousel
 
 ![News Carousel](./assets/carousel.gif)
+
 
 This component presents the latest technology news headlines in a horizontally scrollable carousel. It fetches data from the NPR Tech RSS feed and displays each news item with image, title, date, and a short summary, ensuring a dynamic and engaging overview of current tech topics.
 
@@ -185,7 +193,10 @@ Displays an iframe with the OpenAI website and a button to toggle partial fullsc
 
 ## ApiWidget
 
-![API Data Fetching](./assets/api.gif)
+<p align="center">
+  <img src="./assets/api.gif" alt="API Data Fetching" />
+</p>
+
 
 The ApiWidget fetches data from a public API to display recent posts. It manages loading and error states, allows data refresh, and supports a partial fullscreen mode for better readability and interaction.
 
@@ -202,7 +213,10 @@ Consumes a public API to show the first 5 posts with title and body:
 
 ## QuizWidget
 
-![Interactive Quiz](./assets/quizz.gif)
+<p align="center">
+  <img src="./assets/quizz.gif" alt="Interactive Quiz" />
+</p>
+
 
 This interactive widget collects user feedback on various UI aspects through a rating questionnaire. It ensures all items are rated before submission, then collects optional comments, concluding with a thank-you message to the user.
 
@@ -219,6 +233,11 @@ Interactive questionnaire to rate UI aspects:
 ---
 
 ## WeatherWidget
+
+<p align="center">
+  <img src="./assets/weather.gif" alt="Weather Widget" />
+</p>
+
 
 The WeatherWidget shows current weather information for a searched city using the OpenWeatherMap API. It provides a clean, responsive interface with detailed weather data, adapting its layout according to screen size for optimal presentation.
 
